@@ -1,0 +1,3 @@
+[functions.demo-login]
+verify_jwt = false
+entrypoint = "./functions/demo-login/index.ts"
