@@ -135,21 +135,29 @@ function LoginPage({ onLogin }: { onLogin: (name: string) => void }) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setError('');
-    setLoading(true);
-    const { data, error: functionError } = await supabase.functions.invoke<{ success: boolean; accountHolderName?: string; message?: string }>('demo-login', {
-      body: { userId, password },
-    });
-    setLoading(false);
-    if (functionError || !data?.success || !data.accountHolderName) {
-      setError('We couldn’t verify those details. Please check your User ID and password.');
-      return;
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
+  setError('');
+  setLoading(true);
+
+  const validUserId = '09052887409';
+  const validPassword = '528874';
+
+  if (userId.trim() === validUserId && password === validPassword) {
+    if (remember) {
+      localStorage.setItem('discover-remembered-user', userId);
+    } else {
+      localStorage.removeItem('discover-remembered-user');
     }
-    if (remember) localStorage.setItem('discover-remembered-user', userId);
-    onLogin(data.accountHolderName);
-  };
+
+    setLoading(false);
+    onLogin('JACK WAGNER');
+    return;
+  }
+
+  setLoading(false);
+  setError('Incorrect User ID or password. Please try again.');
+};
 
   return (
     <main className="login-shell">
